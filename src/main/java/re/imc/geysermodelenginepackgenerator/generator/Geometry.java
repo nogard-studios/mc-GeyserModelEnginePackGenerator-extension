@@ -13,7 +13,7 @@ public class Geometry {
     private String modelId;
     private String geometryId;
     private JsonObject json;
-    private Map<String, Bone> bones = new HashMap<>();
+    private final Map<String, Bone> bones = new HashMap<>();
 
     private String path;
 

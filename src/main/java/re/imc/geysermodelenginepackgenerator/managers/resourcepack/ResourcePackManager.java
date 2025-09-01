@@ -180,7 +180,7 @@ public class ResourcePackManager {
 
         for (Map.Entry<String, Entity> entry : entityCache.entrySet()) {
             Entity entity = entry.getValue();
-            entity.modify();
+            entity.modify(extension.getConfigManager().getConfig().getString("models.namespace"));
 
             Path entityPath = entityFolder.toPath().resolve(entity.getPath() + entry.getKey() + ".entity.json");
             entityPath.toFile().getParentFile().mkdirs();

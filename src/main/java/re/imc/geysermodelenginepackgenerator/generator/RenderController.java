@@ -8,9 +8,10 @@ import java.util.*;
 public class RenderController {
 
     public static final Set<String> NEED_REMOVE_WHEN_SORT = Set.of("pbody_", "plarm_", "prarm_", "plleg_", "prleg_", "phead_", "p_");
-    String modelId;
-    Map<String, Bone> bones;
-    Entity entity;
+
+    private final String modelId;
+    private final Map<String, Bone> bones;
+    private final Entity entity;
 
     public RenderController(String modelId, Map<String, Bone> bones, Entity entity) {
         this.modelId = modelId;
