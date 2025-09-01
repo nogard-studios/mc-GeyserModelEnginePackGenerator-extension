@@ -1,3 +1,5 @@
+models:
+  namespace: "modelengine"
 
 options:
   resource-pack:

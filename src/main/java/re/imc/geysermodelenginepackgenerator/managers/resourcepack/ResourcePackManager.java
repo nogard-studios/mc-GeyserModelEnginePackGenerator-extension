@@ -53,7 +53,7 @@ public class ResourcePackManager {
         }
 
         for (Entity entity : entityCache.values()) {
-            entity.register();
+            entity.register(extension.getConfigManager().getConfig().getString("models.namespace"));
         }
     }
 
@@ -203,7 +203,7 @@ public class ResourcePackManager {
             if (renderPath.toFile().exists()) continue;
 
             try {
-                Files.writeString(renderPath, controller.generate(), StandardCharsets.UTF_8);
+                Files.writeString(renderPath, controller.generate(extension.getConfigManager().getConfig().getString("models.namespace")), StandardCharsets.UTF_8);
             } catch (IOException err) {
                 throw new RuntimeException(err);
             }

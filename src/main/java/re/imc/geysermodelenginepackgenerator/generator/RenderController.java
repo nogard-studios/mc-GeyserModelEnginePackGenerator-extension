@@ -19,7 +19,7 @@ public class RenderController {
     }
 
     // look, I'm fine with your other code and stuff, but I ain't using templates for JSON lmao
-    public String generate() {
+    public String generate(String namespace) {
         List<String> se = new ArrayList<>(bones.keySet());
         Collections.sort(se);
         JsonObject root = new JsonObject();
@@ -155,7 +155,7 @@ public class RenderController {
                     if (entity.getModelConfig().isDisablePartVisibility()) {
                         visibilityItem.addProperty(boneName, true);
                     } else {
-                        visibilityItem.addProperty(boneName, "math.mod(math.floor(query.property('modelengine:bone" + index / 24 + "') / " + n + "), 2) == 1");
+                        visibilityItem.addProperty(boneName, "math.mod(math.floor(query.property('" + namespace + ":bone" + index / 24 + "') / " + n + "), 2) == 1");
                     }
                     partVisibility.add(visibilityItem);
                     if (!uvBonesId.contains("*")) {

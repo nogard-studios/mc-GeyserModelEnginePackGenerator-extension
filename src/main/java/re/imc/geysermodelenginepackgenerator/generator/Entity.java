@@ -110,8 +110,9 @@ public class Entity {
         }
     }
 
-    public void register() {
-        String id = "modelengine:" + modelId;
+    public void register(String namespace) {
+        String id = namespace + ":" + modelId;
+
         boolean registered = REGISTERED_ENTITIES.contains(id);
         if (registered) return;
 
@@ -121,13 +122,13 @@ public class Entity {
 
         if (!modelConfig.isDisablePartVisibility()) {
             for (int i = 0; i < Math.ceil(geometry.getBones().size() / 24f); i++) {
-                GeyserUtils.addProperty(id, "modelengine:bone" + i, Integer.class);
+                GeyserUtils.addProperty(id, namespace + ":" + "bone" + i, Integer.class);
             }
         }
 
         if (animation != null) {
             for (int i = 0; i < Math.ceil(animation.getAnimationIds().size() / 24f); i++) {
-                GeyserUtils.addProperty(id, "modelengine:anim" + i, Integer.class);
+                GeyserUtils.addProperty(id, namespace + ":" + "anim" + i, Integer.class);
             }
         }
 

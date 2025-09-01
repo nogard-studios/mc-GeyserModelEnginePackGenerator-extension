@@ -8,15 +8,15 @@ public class PackManifest {
             {
               "format_version": 1,
               "header": {
-                "name": "ModelEngine",
-                "description": "ModelEngine For Geyser",
+                "name": "GeyserModelEngine",
+                "description": "GeyserModelEngine For Geyser",
                 "uuid": "%uuid-1%",
                 "version": [0, 0, 1]
               },
               "modules": [
                 {
                   "type": "resources",
-                  "description": "ModelEngine",
+                  "description": "GeyserModelEngine",
                   "uuid": "%uuid-2%",
                   "version": [0, 0, 1]
                 }
