@@ -20,6 +20,7 @@ public class Geometry {
     public void load(String json) {
         this.json = JsonParser.parseString(json).getAsJsonObject();
     }
+
     public void setId(String id) {
         geometryId = id;
         getInternal().get("description").getAsJsonObject().addProperty("identifier", id);

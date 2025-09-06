@@ -7,6 +7,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 public class ZipUtil {
+
     public static void compressFolder(File folder, String folderName, ZipOutputStream zipOutputStream) throws IOException {
         File[] files = folder.listFiles();
 
@@ -16,13 +17,15 @@ public class ZipUtil {
                     if (folderName == null) {
                         compressFolder(file, file.getName(), zipOutputStream);
                         continue;
-                    };
+                    }
+
                     compressFolder(file, folderName + "/" + file.getName(), zipOutputStream);
                 } else {
                     if (folderName == null) {
                         addToZipFile(file.getName(), file, zipOutputStream);
                         continue;
-                    };
+                    }
+
                     addToZipFile(folderName + "/" + file.getName(), file, zipOutputStream);
                 }
             }
@@ -40,6 +43,7 @@ public class ZipUtil {
                 zipOutputStream.write(buffer, 0, bytesRead);
             }
         }
+
         zipOutputStream.closeEntry();
     }
 }

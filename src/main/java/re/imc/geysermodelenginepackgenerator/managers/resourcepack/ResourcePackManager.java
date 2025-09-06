@@ -112,7 +112,7 @@ public class ResourcePackManager {
             if (path.toFile().exists()) continue;
 
             AnimationController controller = new AnimationController();
-            controller.load(entry.getValue(), entity);
+            controller.load(extension, entry.getValue(), entity);
 
             try {
                 Files.writeString(path, GSON.toJson(entry.getValue().getJson()), StandardCharsets.UTF_8);

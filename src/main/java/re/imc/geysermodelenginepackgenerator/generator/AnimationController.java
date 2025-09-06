@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import lombok.Getter;
 import lombok.Setter;
+import re.imc.geysermodelenginepackgenerator.GeyserModelEnginePackGenerator;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -36,7 +37,7 @@ public class AnimationController {
                      }
                    """;
 
-    public void load(Animation animation, Entity entity) {
+    public void load(GeyserModelEnginePackGenerator extension, Animation animation, Entity entity) {
         JsonObject root = new JsonObject();
         json = root;
         root.addProperty("format_version", "1.10.0");
@@ -51,7 +52,9 @@ public class AnimationController {
         for (String id : sorted) {
             id = id.replace(" ", "_");
             int n = (int) Math.pow(2, (i % 24));
-            JsonObject controller = JsonParser.parseString(CONTROLLER_TEMPLATE.replace("%anim%", id).replace("%query%", "math.mod(math.floor(query.property('modelengine:anim" + i / 24 + "') / " + n + "), 2)")).getAsJsonObject();
+
+            //TODO namespace
+            JsonObject controller = JsonParser.parseString(CONTROLLER_TEMPLATE.replace("%anim%", id).replace("%query%", "math.mod(math.floor(query.property('" +  extension.getConfigManager().getConfig().getString("models.namespace") + ":anim" + i / 24 + "') / " + n + "), 2)")).getAsJsonObject();
             animationControllers.add("controller.animation." + animation.getModelId() + "." + id, controller);
             i++;
             if (entity != null) {

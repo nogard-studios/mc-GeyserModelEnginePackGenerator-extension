@@ -35,7 +35,7 @@ public class RenderController {
             if (key.endsWith("_e")) continue;
 
             // Texture texture = entity.textureMap.get(key);
-            Set<String> uvBonesId = entity.getModelConfig().bingingBones.get(key);
+            Set<String> uvBonesId = entity.getModelConfig().getBingingBones().get(key);
 
             if (uvBonesId == null) {
                 if (!singleTexture) {
@@ -138,7 +138,7 @@ public class RenderController {
                 }
 
 
-                for (Map.Entry<String, Set<String>> entry : entity.getModelConfig().bingingBones.entrySet()) {
+                for (Map.Entry<String, Set<String>> entry : entity.getModelConfig().getBingingBones().entrySet()) {
                     if (entry.getKey().equals(key)) continue;
 
                     if (entry.getValue().stream().anyMatch(boneName::equalsIgnoreCase)) {
