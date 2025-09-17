@@ -6,7 +6,7 @@ public class PackManifest {
 
     public static final String TEMPLATE = """
             {
-              "format_version": 1,
+              "format_version": 2,
               "header": {
                 "name": "GeyserModelEngine",
                 "description": "GeyserModelEngine For Geyser",
