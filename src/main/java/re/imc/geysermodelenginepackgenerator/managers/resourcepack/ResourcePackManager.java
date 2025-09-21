@@ -36,7 +36,7 @@ public class ResourcePackManager {
         this.extension = extension;
 
         this.inputFolder = extension.dataFolder().resolve("input").toFile();
-        inputFolder.mkdirs();
+        this.inputFolder.mkdirs();
 
         this.generatedPack = extension.dataFolder().resolve("generated_pack").toFile();
     }
