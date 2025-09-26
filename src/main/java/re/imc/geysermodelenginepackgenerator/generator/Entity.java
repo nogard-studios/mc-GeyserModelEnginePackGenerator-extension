@@ -27,7 +27,7 @@ public class Entity {
 
     public static final String TEMPLATE = """
             {
-              "format_version": "1.10.0",
+              "format_version": "1.20.0",
               "minecraft:client_entity": {
                 "description": {
                   "identifier": "%namespace%:%entity_id%",

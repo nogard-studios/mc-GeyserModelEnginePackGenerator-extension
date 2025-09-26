@@ -40,7 +40,7 @@ public class AnimationController {
     public void load(GeyserModelEnginePackGenerator extension, Animation animation, Entity entity) {
         JsonObject root = new JsonObject();
         json = root;
-        root.addProperty("format_version", "1.10.0");
+        root.addProperty("format_version", "1.20.0");
 
         JsonObject animationControllers = new JsonObject();
         root.add("animation_controllers", animationControllers);

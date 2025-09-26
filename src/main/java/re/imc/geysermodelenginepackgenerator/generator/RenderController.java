@@ -24,7 +24,7 @@ public class RenderController {
         List<String> se = new ArrayList<>(bones.keySet());
         Collections.sort(se);
         JsonObject root = new JsonObject();
-        root.addProperty("format_version", "1.8.0");
+        root.addProperty("format_version", "1.20.0");
 
         JsonObject renderControllers = new JsonObject();
         root.add("render_controllers", renderControllers);

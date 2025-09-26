@@ -12,7 +12,7 @@ public class PackManifest {
                 "description": "GeyserModelEngine For Geyser",
                 "uuid": "%uuid-1%",
                 "version": [0, 0, 1],
-                "min_engine_version": [ 1, 21, 100 ]
+                "min_engine_version": [1, 21, 100]
               },
               "modules": [
                 {
