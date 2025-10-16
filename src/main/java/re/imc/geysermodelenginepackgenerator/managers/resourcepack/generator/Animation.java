@@ -1,4 +1,4 @@
-package re.imc.geysermodelenginepackgenerator.generator;
+package re.imc.geysermodelenginepackgenerator.managers.resourcepack.generator;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;

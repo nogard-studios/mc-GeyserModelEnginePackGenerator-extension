@@ -11,12 +11,15 @@ import org.geysermc.geyser.api.pack.PackCodec;
 import org.geysermc.geyser.api.pack.ResourcePack;
 import re.imc.geysermodelenginepackgenerator.managers.ConfigManager;
 import re.imc.geysermodelenginepackgenerator.managers.resourcepack.ResourcePackManager;
+import re.imc.geysermodelenginepackgenerator.managers.resourcepack.templates.TemplatesManager;
 
 public class GeyserModelEnginePackGenerator implements Extension {
 
     private static GeyserModelEnginePackGenerator extension;
 
     private ConfigManager configManager;
+
+    private TemplatesManager templatesManager;
     private ResourcePackManager resourcePackManager;
 
     @Subscribe
@@ -35,17 +38,17 @@ public class GeyserModelEnginePackGenerator implements Extension {
                 .source(CommandSource.class)
                 .playerOnly(false)
                 .description("GeyserModelPackGenerator Reload Command")
-                .permission("geysermodelenginepackgenerator.admin")
+                .permission("geysermodelenginepackgenerator.commands.reload")
                 .executor((source, command, args) -> {
                     resourcePackManager.loadPack();
-                    source.sendMessage("GeyserModelEnginePackGenerator reloaded!");
+                    source.sendMessage(configManager.getLang().getString("commands.geysermodelenginepackgenerator.reload.successfully-reloaded"));
                 })
                 .build());
     }
 
     @Subscribe
     public void onPackLoad(GeyserDefineResourcePacksEvent event) {
-        if (!extension.getConfigManager().getConfig().getBoolean("options.resource-pack.auto-load")) return;
+        if (!configManager.getConfig().getBoolean("options.resource-pack.auto-load")) return;
 
         ResourcePack resourcePack = ResourcePack.create(PackCodec.path(resourcePackManager.getGeneratedPackZipPath()));
         event.register(resourcePack);
@@ -53,6 +56,7 @@ public class GeyserModelEnginePackGenerator implements Extension {
 
     private void loadManagers() {
         this.configManager = new ConfigManager();
+        this.templatesManager = new TemplatesManager(this);
         this.resourcePackManager = new ResourcePackManager(this);
     }
 
@@ -62,6 +66,10 @@ public class GeyserModelEnginePackGenerator implements Extension {
 
     public ConfigManager getConfigManager() {
         return configManager;
+    }
+
+    public TemplatesManager getTemplatesManager() {
+        return templatesManager;
     }
 
     public ResourcePackManager getResourcePackManager() {

@@ -1,10 +1,8 @@
-package re.imc.geysermodelenginepackgenerator.generator;
+package re.imc.geysermodelenginepackgenerator.managers.resourcepack.generator;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import lombok.Getter;
-import lombok.Setter;
 import re.imc.geysermodelenginepackgenerator.GeyserModelEnginePackGenerator;
 
 import java.util.ArrayList;
@@ -53,7 +51,6 @@ public class AnimationController {
             id = id.replace(" ", "_");
             int n = (int) Math.pow(2, (i % 24));
 
-            //TODO namespace
             JsonObject controller = JsonParser.parseString(CONTROLLER_TEMPLATE.replace("%anim%", id).replace("%query%", "math.mod(math.floor(query.property('" +  extension.getConfigManager().getConfig().getString("models.namespace") + ":anim" + i / 24 + "') / " + n + "), 2)")).getAsJsonObject();
             animationControllers.add("controller.animation." + animation.getModelId() + "." + id, controller);
             i++;

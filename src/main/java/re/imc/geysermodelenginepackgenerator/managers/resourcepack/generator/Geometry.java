@@ -1,10 +1,7 @@
-package re.imc.geysermodelenginepackgenerator.generator;
+package re.imc.geysermodelenginepackgenerator.managers.resourcepack.generator;
 
 import com.google.gson.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import re.imc.geysermodelenginepackgenerator.managers.resourcepack.generator.data.BoneData;
 
 import java.util.*;
 
@@ -13,7 +10,7 @@ public class Geometry {
     private String modelId;
     private String geometryId;
     private JsonObject json;
-    private final Map<String, Bone> bones = new HashMap<>();
+    private final Map<String, BoneData> bones = new HashMap<>();
 
     private String path;
 
@@ -53,13 +50,13 @@ public class Geometry {
                 if (name.equals("hitbox") || name.equals("shadow") || name.equals("mount") || name.startsWith("b_") || name.startsWith("ob_")) {
                     iterator.remove();
                 } else {
-                    bones.put(name, new Bone(name, parent, new HashSet<>(), new HashSet<>()));
+                    bones.put(name, new BoneData(name, parent, new HashSet<>(), new HashSet<>()));
                 }
             }
 
-            for (Bone bone : bones.values()) {
+            for (BoneData bone : bones.values()) {
                 if (bone.getParent() != null) {
-                    Bone parent = bones.get(bone.getParent());
+                    BoneData parent = bones.get(bone.getParent());
                     if (parent != null) {
                         parent.getChildren().add(bone);
                         addAllChildren(parent, bone);
@@ -70,9 +67,9 @@ public class Geometry {
         setId("geometry.meg_" + modelId);
     }
 
-    public void addAllChildren(Bone p, Bone c) {
+    public void addAllChildren(BoneData p, BoneData c) {
         p.getAllChildren().add(c);
-        Bone parent = bones.get(p.getParent());
+        BoneData parent = bones.get(p.getParent());
         if (parent != null) {
             addAllChildren(parent, c);
         }
@@ -110,7 +107,7 @@ public class Geometry {
         return path;
     }
 
-    public Map<String, Bone> getBones() {
+    public Map<String, BoneData> getBones() {
         return bones;
     }
 }

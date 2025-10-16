@@ -1,13 +1,11 @@
-package re.imc.geysermodelenginepackgenerator.generator;
+package re.imc.geysermodelenginepackgenerator.managers.resourcepack.generator;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 import me.zimzaza4.geyserutils.geyser.GeyserUtils;
+import re.imc.geysermodelenginepackgenerator.GeyserModelEnginePackGenerator;
+import re.imc.geysermodelenginepackgenerator.managers.resourcepack.generator.data.TextureData;
 
 import java.util.*;
 
@@ -22,7 +20,7 @@ public class Entity {
     private Geometry geometry;
     private RenderController renderController;
     private String path;
-    private Map<String, Texture> textureMap = new HashMap<>();
+    private Map<String, TextureData> textureMap = new HashMap<>();
     private ModelConfig modelConfig;
 
     public static final String TEMPLATE = """
@@ -164,7 +162,7 @@ public class Entity {
         this.path = path;
     }
 
-    public void setTextureMap(Map<String, Texture> textureMap) {
+    public void setTextureMap(Map<String, TextureData> textureMap) {
         this.textureMap = textureMap;
     }
 
@@ -200,7 +198,7 @@ public class Entity {
         return path;
     }
 
-    public Map<String, Texture> getTextureMap() {
+    public Map<String, TextureData> getTextureMap() {
         return textureMap;
     }
 

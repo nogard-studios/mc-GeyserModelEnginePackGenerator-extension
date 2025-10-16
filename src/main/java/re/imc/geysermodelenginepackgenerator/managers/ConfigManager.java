@@ -4,7 +4,7 @@ import re.imc.geysermodelenginepackgenerator.util.FileConfiguration;
 
 public class ConfigManager {
 
-    private FileConfiguration config;
+    private FileConfiguration config, lang;
 
     public ConfigManager() {
         load();
@@ -12,9 +12,14 @@ public class ConfigManager {
 
     public void load() {
         this.config = new FileConfiguration("config.yml");
+        this.lang = new FileConfiguration("Lang/messages.yml");
     }
 
     public FileConfiguration getConfig() {
         return config;
+    }
+
+    public FileConfiguration getLang() {
+        return lang;
     }
 }

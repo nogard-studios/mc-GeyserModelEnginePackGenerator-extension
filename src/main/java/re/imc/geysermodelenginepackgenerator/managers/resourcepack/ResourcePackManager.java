@@ -4,7 +4,8 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParser;
 import re.imc.geysermodelenginepackgenerator.GeyserModelEnginePackGenerator;
-import re.imc.geysermodelenginepackgenerator.generator.*;
+import re.imc.geysermodelenginepackgenerator.managers.resourcepack.generator.*;
+import re.imc.geysermodelenginepackgenerator.managers.resourcepack.generator.data.TextureData;
 import re.imc.geysermodelenginepackgenerator.util.ZipUtil;
 
 import java.io.*;
@@ -28,7 +29,7 @@ public class ResourcePackManager {
     private final HashMap<String, Entity> entityCache = new HashMap<>();
     private final HashMap<String, Animation> animationCache = new HashMap<>();
     private final HashMap<String, Geometry> geometryCache = new HashMap<>();
-    private final HashMap<String, Map<String, Texture>> textureCache = new HashMap<>();
+    private final HashMap<String, Map<String, TextureData>> textureCache = new HashMap<>();
 
     private final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -73,7 +74,9 @@ public class ResourcePackManager {
         output.mkdirs();
         if (!manifestFile.exists()) {
             try {
-                Files.writeString(manifestFile.toPath(), PackManifest.generate(), StandardCharsets.UTF_8);
+
+                // PackManifest.generate()
+                Files.writeString(manifestFile.toPath(), extension.getTemplatesManager().getTemplatesCache().get("packmanifest").toString(), StandardCharsets.UTF_8);
             } catch (IOException err) {
                 throw new RuntimeException(err);
             }
@@ -91,7 +94,7 @@ public class ResourcePackManager {
 
         if (!materialFile.exists()) {
             try {
-                Files.writeString(materialFile.toPath(), Material.TEMPLATE, StandardCharsets.UTF_8);
+                Files.writeString(materialFile.toPath(), extension.getTemplatesManager().getTemplatesCache().get("material").toString(), StandardCharsets.UTF_8);
             } catch (IOException err) {
                 throw new RuntimeException(err);
             }
@@ -132,7 +135,7 @@ public class ResourcePackManager {
             if (entity != null) {
                 ModelConfig modelConfig = entity.getModelConfig();
                 if (!modelConfig.getPerTextureUvSize().isEmpty()) {
-                    for (Map.Entry<String, Texture> textureEntry : entity.getTextureMap().entrySet()) {
+                    for (Map.Entry<String, TextureData> textureEntry : entity.getTextureMap().entrySet()) {
                         String name = textureEntry.getKey();
 
                         Integer[] size = modelConfig.getPerTextureUvSize().getOrDefault(name, new Integer[]{16, 16});
@@ -163,8 +166,8 @@ public class ResourcePackManager {
             }
         }
 
-        for (Map.Entry<String, Map<String, Texture>> textures : textureCache.entrySet()) {
-            for (Map.Entry<String, Texture> entry : textures.getValue().entrySet()) {
+        for (Map.Entry<String, Map<String, TextureData>> textures : textureCache.entrySet()) {
+            for (Map.Entry<String, TextureData> entry : textures.getValue().entrySet()) {
                 Path path = texturesFolder.toPath().resolve(entry.getValue().getPath() + textures.getKey() + "/" + entry.getKey() + ".png");
                 path.toFile().getParentFile().mkdirs();
 
@@ -248,9 +251,9 @@ public class ResourcePackManager {
                 bindingBones.add("*");
                 if (modelConfig.getBingingBones().containsKey(textureName)) bindingBones = modelConfig.getBingingBones().get(textureName);
 
-                Map<String, Texture> map = textureCache.computeIfAbsent(modelId, s -> new HashMap<>());
+                Map<String, TextureData> map = textureCache.computeIfAbsent(modelId, s -> new HashMap<>());
                 try {
-                    map.put(textureName, new Texture(modelId, currentPath, bindingBones, Files.readAllBytes(file.toPath())));
+                    map.put(textureName, new TextureData(modelId, currentPath, bindingBones, Files.readAllBytes(file.toPath())));
                 } catch (IOException err) {
                     throw new RuntimeException(err);
                 }
@@ -356,9 +359,9 @@ public class ResourcePackManager {
                     bindingBones = modelConfig.getBingingBones().get(textureName);
                 }
 
-                Map<String, Texture> map = textureCache.computeIfAbsent(modelId, s -> new HashMap<>());
+                Map<String, TextureData> map = textureCache.computeIfAbsent(modelId, s -> new HashMap<>());
                 try {
-                    map.put(textureName, new Texture(modelId, currentPath, bindingBones, zip.getInputStream(e).readAllBytes()));
+                    map.put(textureName, new TextureData(modelId, currentPath, bindingBones, zip.getInputStream(e).readAllBytes()));
                 } catch (IOException err) {
                     throw new RuntimeException(err);
                 }
@@ -439,7 +442,7 @@ public class ResourcePackManager {
         return geometryCache;
     }
 
-    public HashMap<String, Map<String, Texture>> getTextureCache() {
+    public HashMap<String, Map<String, TextureData>> getTextureCache() {
         return textureCache;
     }
 }

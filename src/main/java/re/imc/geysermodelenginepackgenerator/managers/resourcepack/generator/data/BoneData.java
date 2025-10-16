@@ -1,15 +1,15 @@
-package re.imc.geysermodelenginepackgenerator.generator;
+package re.imc.geysermodelenginepackgenerator.managers.resourcepack.generator.data;
 
 import java.util.Set;
 
-public class Bone {
+public class BoneData {
 
    private final String name;
    private final String parent;
-   private final Set<Bone> children;
-   private final Set<Bone> allChildren;
+   private final Set<BoneData> children;
+   private final Set<BoneData> allChildren;
 
-   public Bone(String name, String parent, Set<Bone> children, Set<Bone> allChildren) {
+   public BoneData(String name, String parent, Set<BoneData> children, Set<BoneData> allChildren) {
        this.name = name;
        this.parent = parent;
        this.children = children;
@@ -24,11 +24,11 @@ public class Bone {
         return parent;
     }
 
-    public Set<Bone> getChildren() {
+    public Set<BoneData> getChildren() {
         return children;
     }
 
-    public Set<Bone> getAllChildren() {
+    public Set<BoneData> getAllChildren() {
         return allChildren;
     }
 }

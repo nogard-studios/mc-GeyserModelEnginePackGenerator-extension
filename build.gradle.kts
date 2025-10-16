@@ -13,7 +13,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("org.geysermc.geyser:api:2.8.3-SNAPSHOT")
+    compileOnly("org.geysermc.geyser:api:2.9.0-SNAPSHOT")
 
     compileOnly(files("libs/geyserutils-geyser-1.0-SNAPSHOT.jar"))
 

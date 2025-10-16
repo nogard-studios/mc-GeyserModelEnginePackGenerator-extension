@@ -4,17 +4,18 @@ import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class BooleanPacker {
+
     public static final int MAX_BOOLEANS = 24;
 
     public static int booleansToInt(List<Boolean> booleans) {
         int result = 0;
         int i = 1;
+
         for (boolean b : booleans) {
-            if (b) {
-                result += i;
-            }
+            if (b) result += i;
             i *= 2;
         }
+
         return result;
     }
 
@@ -23,12 +24,12 @@ public class BooleanPacker {
         int i = 1;
         List<String> keys = new ArrayList<>(booleanMap.keySet());
         Collections.sort(keys);
+
         for (String key : keys) {
-            if (booleanMap.get(key)) {
-                result += i;
-            }
+            if (booleanMap.get(key)) result += i;
             i *= 2;
         }
+
         return result;
     }
 
@@ -58,12 +59,11 @@ public class BooleanPacker {
         List<String> keys = new ArrayList<>(booleanMap.keySet());
         List<Boolean> booleans = new ArrayList<>();
         Collections.sort(keys);
+
         for (String key : keys) {
             booleans.add(booleanMap.get(key));
         }
+
         return booleansToInts(booleans);
     }
-
-
-
 }

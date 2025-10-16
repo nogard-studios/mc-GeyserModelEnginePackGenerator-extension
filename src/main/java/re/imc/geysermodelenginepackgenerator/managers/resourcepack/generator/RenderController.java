@@ -1,7 +1,8 @@
-package re.imc.geysermodelenginepackgenerator.generator;
+package re.imc.geysermodelenginepackgenerator.managers.resourcepack.generator;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import re.imc.geysermodelenginepackgenerator.managers.resourcepack.generator.data.BoneData;
 
 import java.util.*;
 
@@ -10,10 +11,10 @@ public class RenderController {
     public static final Set<String> NEED_REMOVE_WHEN_SORT = Set.of("pbody_", "plarm_", "prarm_", "plleg_", "prleg_", "phead_", "p_");
 
     private final String modelId;
-    private final Map<String, Bone> bones;
+    private final Map<String, BoneData> bones;
     private final Entity entity;
 
-    public RenderController(String modelId, Map<String, Bone> bones, Entity entity) {
+    public RenderController(String modelId, Map<String, BoneData> bones, Entity entity) {
         this.modelId = modelId;
         this.bones = bones;
         this.entity = entity;
@@ -29,7 +30,7 @@ public class RenderController {
         JsonObject renderControllers = new JsonObject();
         root.add("render_controllers", renderControllers);
 
-        Set<Bone> processedBones = new HashSet<>();
+        Set<BoneData> processedBones = new HashSet<>();
         boolean singleTexture = entity.getTextureMap().size() == 1 && entity.getModelConfig().getPerTextureUvSize().isEmpty();
         for (String key : entity.getTextureMap().keySet()) {
             if (key.endsWith("_e")) continue;
@@ -126,10 +127,10 @@ public class RenderController {
             for (String boneName : sorted) {
                 boneName = originalId.get(boneName);
                 JsonObject visibilityItem = new JsonObject();
-                Bone bone = bones.get(boneName);
+                BoneData bone = bones.get(boneName);
                 boolean uvParent = false;
 
-                for (Bone child : bone.getAllChildren()) {
+                for (BoneData child : bone.getAllChildren()) {
                     if (child.getName().startsWith("uv_")) {
                         if (uvAllBones.contains(child.getName())) {
                             uvParent = true;
