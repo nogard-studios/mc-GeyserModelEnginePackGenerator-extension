@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonSyntaxException;
 import re.imc.geysermodelenginepackgenerator.GeyserModelEnginePackGenerator;
+import re.imc.geysermodelenginepackgenerator.util.FileConfiguration;
 import re.imc.geysermodelenginepackgenerator.util.FileUtils;
 
 import java.io.File;
@@ -21,6 +22,9 @@ public class TemplatesManager {
         this.extension = extension;
 
         loadTemplates();
+
+        FileUtils.createFiles(extension,"ResourcePack/Templates/material.json");
+        FileUtils.createFiles(extension,"ResourcePack/Templates/packmanifest.json");
     }
 
     private void loadTemplates() {

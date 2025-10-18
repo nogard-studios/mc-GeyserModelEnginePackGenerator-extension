@@ -1,6 +1,12 @@
 package re.imc.geysermodelenginepackgenerator.util;
 
+import re.imc.geysermodelenginepackgenerator.GeyserModelEnginePackGenerator;
+
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,5 +25,24 @@ public class FileUtils {
         }
 
         return files;
+    }
+
+    public static void createFiles(GeyserModelEnginePackGenerator extension, String fileName) {
+        Path config = extension.dataFolder().resolve(fileName);
+        extension.logger().warning(config.toString());
+        if (Files.exists(config)) return;
+
+        try {
+            Path parentDirectory = config.getParent();
+            if (parentDirectory != null && !Files.exists(parentDirectory)) Files.createDirectories(parentDirectory);
+
+            try (InputStream resourceAsStream = extension.getClass().getClassLoader().getResourceAsStream("Extension/" + fileName)) {
+                Files.copy(resourceAsStream, config);
+            } catch (IOException err) {
+                throw new RuntimeException(err);
+            }
+        } catch (IOException err) {
+            throw new RuntimeException(err);
+        }
     }
 }
