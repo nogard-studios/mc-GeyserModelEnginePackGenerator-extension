@@ -68,9 +68,9 @@ public class GeyserModelEnginePackGenerator implements Extension {
         return configManager;
     }
 
-    public TemplatesManager getTemplatesManager() {
-        return templatesManager;
-    }
+//    public TemplatesManager getTemplatesManager() {
+//        return templatesManager;
+//    }
 
     public ResourcePackManager getResourcePackManager() {
         return resourcePackManager;

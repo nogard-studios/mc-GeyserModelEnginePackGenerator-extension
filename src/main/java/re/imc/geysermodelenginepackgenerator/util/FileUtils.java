@@ -29,7 +29,6 @@ public class FileUtils {
 
     public static void createFiles(GeyserModelEnginePackGenerator extension, String fileName) {
         Path config = extension.dataFolder().resolve(fileName);
-        extension.logger().warning(config.toString());
         if (Files.exists(config)) return;
 
         try {
@@ -37,6 +36,11 @@ public class FileUtils {
             if (parentDirectory != null && !Files.exists(parentDirectory)) Files.createDirectories(parentDirectory);
 
             try (InputStream resourceAsStream = extension.getClass().getClassLoader().getResourceAsStream("Extension/" + fileName)) {
+                if (resourceAsStream == null) {
+                    extension.logger().warning(fileName + " is invalid!");
+                    return;
+                }
+
                 Files.copy(resourceAsStream, config);
             } catch (IOException err) {
                 throw new RuntimeException(err);

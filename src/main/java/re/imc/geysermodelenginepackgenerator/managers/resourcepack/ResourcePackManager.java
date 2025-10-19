@@ -74,9 +74,7 @@ public class ResourcePackManager {
         output.mkdirs();
         if (!manifestFile.exists()) {
             try {
-
-                // PackManifest.generate()
-                Files.writeString(manifestFile.toPath(), extension.getTemplatesManager().getTemplatesCache().get("packmanifest").toString(), StandardCharsets.UTF_8);
+                Files.writeString(manifestFile.toPath(), PackManifest.generate(), StandardCharsets.UTF_8);
             } catch (IOException err) {
                 throw new RuntimeException(err);
             }
@@ -94,7 +92,7 @@ public class ResourcePackManager {
 
         if (!materialFile.exists()) {
             try {
-                Files.writeString(materialFile.toPath(), extension.getTemplatesManager().getTemplatesCache().get("material").toString(), StandardCharsets.UTF_8);
+                Files.writeString(materialFile.toPath(), Material.TEMPLATE, StandardCharsets.UTF_8);
             } catch (IOException err) {
                 throw new RuntimeException(err);
             }
