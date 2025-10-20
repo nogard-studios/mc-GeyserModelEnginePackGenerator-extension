@@ -11,7 +11,6 @@ import org.geysermc.geyser.api.pack.PackCodec;
 import org.geysermc.geyser.api.pack.ResourcePack;
 import re.imc.geysermodelenginepackgenerator.managers.ConfigManager;
 import re.imc.geysermodelenginepackgenerator.managers.resourcepack.ResourcePackManager;
-import re.imc.geysermodelenginepackgenerator.managers.resourcepack.templates.TemplatesManager;
 
 public class GeyserModelEnginePackGenerator implements Extension {
 
@@ -19,7 +18,6 @@ public class GeyserModelEnginePackGenerator implements Extension {
 
     private ConfigManager configManager;
 
-    private TemplatesManager templatesManager;
     private ResourcePackManager resourcePackManager;
 
     @Subscribe
@@ -56,7 +54,6 @@ public class GeyserModelEnginePackGenerator implements Extension {
 
     private void loadManagers() {
         this.configManager = new ConfigManager();
-        this.templatesManager = new TemplatesManager(this);
         this.resourcePackManager = new ResourcePackManager(this);
     }
 
@@ -67,10 +64,6 @@ public class GeyserModelEnginePackGenerator implements Extension {
     public ConfigManager getConfigManager() {
         return configManager;
     }
-
-//    public TemplatesManager getTemplatesManager() {
-//        return templatesManager;
-//    }
 
     public ResourcePackManager getResourcePackManager() {
         return resourcePackManager;
