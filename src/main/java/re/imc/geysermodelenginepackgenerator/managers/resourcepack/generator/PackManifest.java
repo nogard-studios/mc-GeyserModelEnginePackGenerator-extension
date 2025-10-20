@@ -10,7 +10,7 @@ public class PackManifest {
               "header": {
                 "name": "GeyserModelEngine",
                 "description": "GeyserModelEngine For Geyser",
-                "uuid": "782e97f0-5caf-473e-a47c-d7929859626b",
+                "uuid": "%uuid-1%",
                 "version": [0, 0, 1],
                 "min_engine_version": [1, 21, 100]
               },
@@ -18,7 +18,7 @@ public class PackManifest {
                 {
                   "type": "resources",
                   "description": "GeyserModelEngine",
-                  "uuid": "782e97f0-5caf-473e-a47c-d7929859626b",
+                  "uuid": "%uuid-2%",
                   "version": [0, 0, 1]
                 }
               ]
